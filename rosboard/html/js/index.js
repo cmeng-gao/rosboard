@@ -83,14 +83,9 @@ let onOpen = function() {
 }
 
 let onSystem = function(system) {
-  if(system.hostname) {
-    console.log("hostname: " + system.hostname);
-    $('.mdl-layout-title').text("ROSboard: " + system.hostname);
-  }
-
-  if(system.version) {
-    console.log("server version: " + system.version);
-    versionCheck(system.version);
+  if(system.name) {
+    $('.mdl-layout-title').text("Dashboard: " + system.name);
+    document.title = system.name+" - 仿真数据看板 - RABO"
   }
 }
 
@@ -106,6 +101,7 @@ let onMsg = function(msg) {
 
 let currentTopics = {};
 let currentTopicsStr = "";
+let topicNames = {}
 
 let onTopics = function(topics) {
   
@@ -115,33 +111,21 @@ let onTopics = function(topics) {
   // native optimization of JSON.stringify
   let newTopicsStr = JSON.stringify(topics);
   if(newTopicsStr === currentTopicsStr) return;
+
+  const reTopics = {}
+  for (const item in topics) {
+    topicNames[item] = topics[item].name
+    reTopics[item] = topics[item].type
+  }
+  topics = reTopics
+
   currentTopics = topics;
   currentTopicsStr = newTopicsStr;
   
   let topicTree = treeifyPaths(Object.keys(topics));
-  
   $("#topics-nav-ros").empty();
-  $("#topics-nav-system").empty();
-  
+
   addTopicTreeToNav(topicTree[0], $('#topics-nav-ros'));
-
-  $('<a></a>')
-  .addClass("mdl-navigation__link")
-  .click(() => { initSubscribe({topicName: "_dmesg", topicType: "rcl_interfaces/msg/Log"}); })
-  .text("dmesg")
-  .appendTo($("#topics-nav-system"));
-
-  $('<a></a>')
-  .addClass("mdl-navigation__link")
-  .click(() => { initSubscribe({topicName: "_top", topicType: "rosboard_msgs/msg/ProcessList"}); })
-  .text("Processes")
-  .appendTo($("#topics-nav-system"));
-
-  $('<a></a>')
-  .addClass("mdl-navigation__link")
-  .click(() => { initSubscribe({topicName: "_system_stats", topicType: "rosboard_msgs/msg/SystemStats"}); })
-  .text("System stats")
-  .appendTo($("#topics-nav-system"));
 }
 
 function addTopicTreeToNav(topicTree, el, level = 0, path = "") {
@@ -168,7 +152,8 @@ function addTopicTreeToNav(topicTree, el, level = 0, path = "") {
           "margin-left": 0,
         })
         .click(() => { initSubscribe({topicName: fullTopicName, topicType: topicType}); })
-        .text(subTree.name)
+          // .text(subTree.name)
+          .text(topicNames[fullTopicName] || subTree.name)
         .appendTo(subEl);
     } else {
       $('<a></a>')

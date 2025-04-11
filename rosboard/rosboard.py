@@ -2,6 +2,7 @@
 
 import asyncio
 import importlib
+import json
 import os
 import socket
 import threading
@@ -187,17 +188,53 @@ class ROSBoardNode(object):
         try:
             # all topics and their types as strings e.g. {"/foo": "std_msgs/String", "/bar": "std_msgs/Int32"}
             self.all_topics = {}
+            self.config_topics = {}
+
+            file_path = os.getenv('TOPIC_CONFIG')
+
+            try:
+                with open(file_path, 'r') as file:
+                    data = json.load(file)
+
+                rospy.loginfo(json.dumps(data))
+
+            except FileNotFoundError:
+                rospy.logwarn(f"文件 '{file_path}' 未找到")
+            except json.JSONDecodeError as e:
+                rospy.logwarn(f"JSON 解码错误: {e}")
 
             for topic_tuple in rospy.get_published_topics():
                 topic_name = topic_tuple[0]
                 topic_type = topic_tuple[1]
+                if 'data' not in locals() or data is None:
+                    continue
+
+                is_match = False
+                config_topic_list = data.get("topic")
+                for topicItem in config_topic_list:
+                    config_name = topicItem.get("name")
+                    config_topic = topicItem.get("topic")
+                    self.config_topics[config_topic] = config_name
+                    # rospy.loginfo("config name '{}' topic {}".format(config_name, config_topic))
+                    if config_topic == topic_name:
+                        is_match = True
+                        break
+
+                if not is_match:
+                    continue
+
                 if type(topic_type) is list:
                     topic_type = topic_type[0] # ROS2
                 self.all_topics[topic_name] = topic_type
+                rospy.loginfo("topic {} type {}".format(topic_name, topic_type))
+
+            topics = {}
+            for key in self.all_topics:
+                topics[key] = {"name": self.config_topics[key], "type": self.all_topics[key]}
 
             self.event_loop.add_callback(
                 ROSBoardSocketHandler.broadcast,
-                [ROSBoardSocketHandler.MSG_TOPICS, self.all_topics ]
+                [ROSBoardSocketHandler.MSG_TOPICS, topics ]
             )
 
             for topic_name in self.remote_subs:

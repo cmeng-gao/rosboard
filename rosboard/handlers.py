@@ -1,4 +1,5 @@
 import json
+import os
 import socket
 import time
 import tornado
@@ -46,9 +47,13 @@ class ROSBoardSocketHandler(tornado.websocket.WebSocketHandler):
 
         ROSBoardSocketHandler.sockets.add(self)
 
+        file_path = os.getenv('TOPIC_CONFIG')
+
+        with open(file_path, 'r') as file:
+            data = json.load(file)
+
         self.write_message(json.dumps([ROSBoardSocketHandler.MSG_SYSTEM, {
-            "hostname": self.node.title,
-            "version": __version__,
+            "name": data.get("name"),
         }], separators=(',', ':')))
 
     def on_close(self):
