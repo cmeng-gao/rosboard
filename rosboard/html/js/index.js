@@ -117,6 +117,7 @@ let onTopics = function(topics) {
     topicNames[item] = topics[item].name
     reTopics[item] = topics[item].type
   }
+  window._rabo_topic_names = topicNames
   topics = reTopics
 
   currentTopics = topics;

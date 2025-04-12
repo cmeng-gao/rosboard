@@ -31,7 +31,7 @@ class MapViewer extends Viewer {
   }
 
   onData(msg) {
-      this.card.title.text(msg._topic_name);
+      this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
       if(this.marker) this.mapLeaflet.removeLayer(this.marker);
 
       this.marker = L.marker([msg.latitude, msg.longitude]);

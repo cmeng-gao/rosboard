@@ -27,7 +27,7 @@ class GenericViewer extends Viewer {
   }
 
   onData(data) {
-      this.card.title.text(data._topic_name);
+      this.card.title.text(_rabo_topic_names[data._topic_name] || data._topic_name);
 
       for(let field in data) {
           if(field[0] === "_") continue;

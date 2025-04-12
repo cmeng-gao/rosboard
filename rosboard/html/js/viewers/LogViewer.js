@@ -62,7 +62,7 @@ class LogViewer extends Viewer {
             this.logContainer.children()[0].remove();
         }
 
-        this.card.title.text(msg._topic_name);
+        this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
 
         let color = "#c0c0c0"; // default color
         let level_text = "";

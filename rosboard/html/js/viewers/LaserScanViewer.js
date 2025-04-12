@@ -11,7 +11,7 @@ class LaserScanViewer extends Space2DViewer {
     return bytes.buffer;
   }
   onData(msg) {
-    this.card.title.text(msg._topic_name);
+    this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
 
     let points = null;
 

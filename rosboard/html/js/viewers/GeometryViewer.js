@@ -25,7 +25,7 @@ class GeometryViewer extends Space2DViewer {
   }
 
   onData(msg) {
-    this.card.title.text(msg._topic_name);
+    this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
 
     if(msg._topic_type.endsWith("/Pose")) { this.processPose(msg); return; }
     if(msg._topic_type.endsWith("/PoseStamped")) { this.processPoseStamped(msg); return; }

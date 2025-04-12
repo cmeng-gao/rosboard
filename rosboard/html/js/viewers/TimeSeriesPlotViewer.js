@@ -108,7 +108,7 @@ class TimeSeriesPlotViewer extends Viewer {
   }
 
   onData(msg) {
-      this.card.title.text(msg._topic_name);
+    this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
       this.valueField.text(msg.data);
       this.data[0][this.ptr] = Math.floor(Date.now() / 10)/ 100;
       this.data[1][this.ptr] = msg.data;

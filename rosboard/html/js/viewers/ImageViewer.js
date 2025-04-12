@@ -54,7 +54,7 @@ class ImageViewer extends Viewer {
   }
 
   onData(msg) {
-    this.card.title.text(msg._topic_name);
+    this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
 
     if(msg.__comp) {
       this.decodeAndRenderCompressed(msg);

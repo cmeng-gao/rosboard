@@ -2,7 +2,7 @@
 
 class PolygonViewer extends Space2DViewer {
   onData(msg) {
-      this.card.title.text(msg._topic_name);
+      this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
 
       let polygon = msg;
       if(msg._topic_type.endsWith("Stamped")) {

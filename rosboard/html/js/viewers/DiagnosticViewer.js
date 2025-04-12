@@ -25,7 +25,7 @@ class DiagnosticViewer extends Viewer {
   }
 
   onData(msg) {
-    this.card.title.text(msg._topic_name);
+    this.card.title.text(_rabo_topic_names[msg._topic_name] || msg._topic_name);
 
     for(let i in msg.status) {
       let idx_name = msg.status[i].name.split("/")[1];
