@@ -399,6 +399,7 @@ class ROSBoardNode(object):
 
         # add metadata
         ros_msg_dict["_topic_name"] = topic_name
+        ros_msg_dict["_topic_alias"] = self.config_topics[topic_name]
         ros_msg_dict["_topic_type"] = topic_type
         ros_msg_dict["_time"] = time.time() * 1000
 
