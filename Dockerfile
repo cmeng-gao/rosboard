@@ -4,6 +4,9 @@ SHELL ["/bin/bash", "-c"]
 COPY . /data/rosboard
 WORKDIR /data/rosboard
 RUN pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+COPY health_check.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/health_check.sh
+HEALTHCHECK --interval=5s --timeout=3s --retries=2 --start-period=10s CMD /usr/local/bin/health_check.sh
 CMD source /opt/ros/humble/setup.bash && ./run
 
 
