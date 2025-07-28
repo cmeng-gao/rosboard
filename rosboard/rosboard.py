@@ -209,7 +209,7 @@ class ROSBoardNode(object):
                 topic_type = topic_tuple[1]
                 if 'data' not in locals() or data is None:
                     continue
-                temp_topic[topic_name] = topic_type
+                temp_topic[topic_name] = {"name":topic_name , "type": topic_type}
                 is_match = False
                 config_topic_list = data.get("topic")
                 for topicItem in config_topic_list:
