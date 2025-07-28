@@ -221,7 +221,7 @@ class ROSBoardNode(object):
                         is_match = True
                         break
 
-                if not is_match and physics_env != "true":
+                if not is_match:
                     continue
 
                 if type(topic_type) is list:
@@ -232,6 +232,9 @@ class ROSBoardNode(object):
             topics = {}
             for key in self.all_topics:
                 topics[key] = {"name": self.config_topics[key], "type": self.all_topics[key]}
+
+            if physics_env == "true":
+                topics = self.all_topics
 
             self.event_loop.add_callback(
                 ROSBoardSocketHandler.broadcast,
