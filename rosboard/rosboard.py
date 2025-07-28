@@ -191,6 +191,7 @@ class ROSBoardNode(object):
             self.config_topics = {}
 
             file_path = os.getenv('TOPIC_CONFIG')
+            physics_env = os.getenv('RDTP_PHYSICS')
 
             try:
                 with open(file_path, 'r') as file:
@@ -220,7 +221,7 @@ class ROSBoardNode(object):
                         is_match = True
                         break
 
-                if not is_match:
+                if not is_match and physics_env != "true":
                     continue
 
                 if type(topic_type) is list:
