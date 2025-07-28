@@ -189,7 +189,7 @@ class ROSBoardNode(object):
             # all topics and their types as strings e.g. {"/foo": "std_msgs/String", "/bar": "std_msgs/Int32"}
             self.all_topics = {}
             self.config_topics = {}
-
+            temp_topic = {}
             file_path = os.getenv('TOPIC_CONFIG')
             physics_env = os.getenv('RDTP_PHYSICS')
 
@@ -209,7 +209,7 @@ class ROSBoardNode(object):
                 topic_type = topic_tuple[1]
                 if 'data' not in locals() or data is None:
                     continue
-
+                temp_topic[topic_name] = topic_type
                 is_match = False
                 config_topic_list = data.get("topic")
                 for topicItem in config_topic_list:
@@ -234,7 +234,7 @@ class ROSBoardNode(object):
                 topics[key] = {"name": self.config_topics[key], "type": self.all_topics[key]}
 
             if physics_env == "true":
-                topics = self.all_topics
+                topics = temp_topic
 
             self.event_loop.add_callback(
                 ROSBoardSocketHandler.broadcast,
