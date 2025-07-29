@@ -1,4 +1,4 @@
-FROM ros2:cli
+FROM harbor.rastorigin.tech:13578/rabo/ros2:cli
 
 SHELL ["/bin/bash", "-c"]
 COPY . /data/rosboard
