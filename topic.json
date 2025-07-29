@@ -1,21 +1,5 @@
 {
-  "name": "sim name",
+  "name": "sim node",
   "topic": [
-    {
-      "name": "name1",
-      "topic": "/chatter"
-    },
-    {
-      "name": "name2",
-      "topic": "/chatter/aa"
-    },
-    {
-      "name": "name3",
-      "topic": "1111111/3333"
-    },
-    {
-      "name": "",
-      "topic": "1111111/4444"
-    }
   ]
 }

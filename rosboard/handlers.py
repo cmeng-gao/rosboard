@@ -48,13 +48,19 @@ class ROSBoardSocketHandler(tornado.websocket.WebSocketHandler):
         ROSBoardSocketHandler.sockets.add(self)
 
         file_path = os.getenv('TOPIC_CONFIG')
+        name = os.getenv('NODE_NAME')
 
         with open(file_path, 'r') as file:
             data = json.load(file)
 
-        self.write_message(json.dumps([ROSBoardSocketHandler.MSG_SYSTEM, {
-            "name": data.get("name"),
-        }], separators=(',', ':')))
+        if name is not None:
+            self.write_message(json.dumps([ROSBoardSocketHandler.MSG_SYSTEM, {
+                "name": name,
+            }], separators=(', ', ':')))
+        else:
+            self.write_message(json.dumps([ROSBoardSocketHandler.MSG_SYSTEM, {
+                "name": data.get("name"),
+            }], separators=(',', ':')))
 
     def on_close(self):
         ROSBoardSocketHandler.sockets.remove(self)
