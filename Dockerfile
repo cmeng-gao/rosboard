@@ -1,4 +1,4 @@
-FROM ros2:cli
+FROM harbor.rastorigin.tech:13578/rabo/ros2:cli
 
 SHELL ["/bin/bash", "-c"]
 COPY . /data/rosboard
@@ -7,7 +7,7 @@ RUN pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 COPY health_check.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/health_check.sh
 HEALTHCHECK --interval=5s --timeout=3s --retries=2 --start-period=10s CMD /usr/local/bin/health_check.sh
-RUN apt-get update && apt-get install -y ros-humble-ros-ign && apt-get clean
+RUN apt-get update && apt-get install -y ros-humble-ros-gz && apt-get clean
 
 ADD https://github.com/krallin/tini/releases/download/v0.19.0/tini /tini
 RUN chmod +x /tini
