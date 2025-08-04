@@ -8,6 +8,10 @@ COPY health_check.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/health_check.sh
 HEALTHCHECK --interval=5s --timeout=3s --retries=2 --start-period=10s CMD /usr/local/bin/health_check.sh
 RUN apt-get update && apt-get install -y ros-humble-ros-ign && apt-get clean
+
+ADD https://github.com/krallin/tini/releases/download/v0.19.0/tini /tini
+RUN chmod +x /tini
+ENTRYPOINT ["/tini", "-g", "--"]
 CMD source /opt/ros/humble/setup.bash && ./run
 
 
