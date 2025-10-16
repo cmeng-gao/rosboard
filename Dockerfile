@@ -3,7 +3,12 @@ FROM harbor.rastorigin.tech:13578/rabo/ros2:jazzy-cli
 SHELL ["/bin/bash", "-c"]
 COPY . /data/rosboard
 WORKDIR /data/rosboard
-RUN pip3 install -r requirements.txt --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 创建并激活虚拟环境
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+RUN pip3 install --upgrade pip && \
+    pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 COPY health_check.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/health_check.sh
 HEALTHCHECK --interval=3s --timeout=3s --retries=2 --start-period=10s CMD /usr/local/bin/health_check.sh
