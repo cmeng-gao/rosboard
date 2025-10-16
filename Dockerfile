@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y python3-venv ros-jazzy-ros-gz && apt-ge
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip3 install --upgrade pip && \
-    pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+    pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple && pip3 cache purge
 COPY health_check.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/health_check.sh
 HEALTHCHECK --interval=3s --timeout=3s --retries=2 --start-period=10s CMD /usr/local/bin/health_check.sh
