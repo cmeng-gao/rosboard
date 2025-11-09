@@ -7,8 +7,8 @@ source /opt/ros/jazzy/setup.bash
 trap 'kill -TERM $ZENOH_PID 2>/dev/null; wait $ZENOH_PID 2>/dev/null; exit 0' TERM INT
 
 # Check if PROXY_CONFIG_PATH environment variable is set
-if [ -n "PROXY_CONFIG_PATH" ]; then
-    echo "PROXY_CONFIG_PATH is set to: PROXY_CONFIG_PATH"
+if [ -n "$PROXY_CONFIG_PATH" ]; then
+    echo "PROXY_CONFIG_PATH is set to: $PROXY_CONFIG_PATH"
     echo "Starting zenoh-bridge-ros2dds..."
 
     # Start zenoh bridge in the background
