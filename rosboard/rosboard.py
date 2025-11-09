@@ -191,7 +191,8 @@ class ROSBoardNode(object):
             self.config_topics = {}
 
             file_path = os.getenv('TOPIC_CONFIG')
-            physics_env = os.getenv('RDTP_PHYSICS')
+            # physics_env = os.getenv('RDTP_PHYSICS')
+            physics_env = "true"
 
             try:
                 with open(file_path, 'r') as file:
