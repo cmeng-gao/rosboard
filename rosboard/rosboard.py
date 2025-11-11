@@ -191,8 +191,6 @@ class ROSBoardNode(object):
             self.config_topics = {}
 
             file_path = os.getenv('TOPIC_CONFIG')
-            # physics_env = os.getenv('RDTP_PHYSICS')
-            physics_env = "true"
 
             try:
                 with open(file_path, 'r') as file:
@@ -211,19 +209,12 @@ class ROSBoardNode(object):
                 if 'data' not in locals() or data is None:
                     continue
 
-                is_match = False
                 config_topic_list = data.get("topic")
                 for topicItem in config_topic_list:
                     config_name = topicItem.get("name")
                     config_topic = topicItem.get("topic")
                     self.config_topics[config_topic] = config_name
                     # rospy.loginfo("config name '{}' topic {}".format(config_name, config_topic))
-                    if config_topic == topic_name:
-                        is_match = True
-                        break
-
-                if not is_match and physics_env != "true":
-                    continue
 
                 if type(topic_type) is list:
                     topic_type = topic_type[0] # ROS2
@@ -232,13 +223,11 @@ class ROSBoardNode(object):
 
             topics = {}
 
-            if physics_env == "true":
-                for key in self.all_topics:
-                    topics[key] = {"name": key, "type": self.all_topics[key]}
-            else:
-                for key in self.all_topics:
-                    topics[key] = {"name": self.config_topics[key], "type": self.all_topics[key]}
-
+            for key in self.all_topics:
+                topics[key] = {
+                    "name": self.config_topics.get(key, key),
+                    "type": self.all_topics[key]
+                }
 
             self.event_loop.add_callback(
                 ROSBoardSocketHandler.broadcast,
